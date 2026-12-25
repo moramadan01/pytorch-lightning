@@ -624,3 +624,5 @@ If you have any questions please:
 1. [Read the docs](https://lightning.ai/docs?utm_source=ptl_readme&utm_medium=referral&utm_campaign=ptl_readme).
 1. [Search through existing Discussions](https://github.com/Lightning-AI/lightning/discussions), or [add a new question](https://github.com/Lightning-AI/lightning/discussions/new)
 1. [Join our discord](https://discord.com/invite/tfXFetEZxv).
+
+This fork is used to test a graduation project.
