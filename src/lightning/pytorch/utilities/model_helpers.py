@@ -165,3 +165,7 @@ def largest_batch(plan):
         if largest is None or size > largest[2]:
             largest = (name, start, size)
     return largest
+
+
+def total_size(plan):
+    return sum(size for _, _, size in plan)
