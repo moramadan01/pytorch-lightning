@@ -134,3 +134,11 @@ if TYPE_CHECKING:
     _restricted_classmethod = classmethod
 else:
     _restricted_classmethod = _restricted_classmethod_impl
+
+
+def count_batches(total, batch_size, drop_last=False):
+    if batch_size <= 0:
+        raise ValueError("batch_size must be positive")
+    if drop_last:
+        return total // batch_size
+    return (total + batch_size - 1) // batch_size
