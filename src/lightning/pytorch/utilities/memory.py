@@ -90,3 +90,7 @@ def garbage_collection_cuda() -> None:
         if not is_oom_error(exception):
             # Only handle OOM errors
             raise
+
+
+def free_megabytes(total, used):
+    return max(total - used, 0) / 1024**2

@@ -134,3 +134,42 @@ if TYPE_CHECKING:
     _restricted_classmethod = classmethod
 else:
     _restricted_classmethod = _restricted_classmethod_impl
+
+
+def count_batches(total, batch_size, drop_last=False):
+    if batch_size <= 0:
+        raise ValueError("batch_size must be positive")
+    if drop_last:
+        return total // batch_size
+    return (total + batch_size - 1) // batch_size
+
+
+def split_batches(sizes, batch_size, drop_last=False):
+    plan = []
+    for name, total in sizes.items():
+        if total < 0:
+            raise ValueError(f"{name} has a negative size")
+        full, rest = divmod(total, batch_size)
+        for index in range(full):
+            plan.append((name, index * batch_size, batch_size))
+        if rest:
+            if drop_last:
+                continue
+            plan.append((name, full * batch_size, rest))
+    return plan
+
+
+def largest_batch(plan):
+    largest = None
+    for name, start, size in plan:
+        if largest is None or size > largest[2]:
+            largest = (name, start, size)
+    return largest
+
+
+def total_size(plan):
+    return sum(size for _, _, size in plan)
+
+
+def first_batch(plan):
+    return plan[0] if plan else None
